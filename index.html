@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday 💗</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Trebuchet MS", sans-serif;
+            background: linear-gradient(135deg, #ff69b4, #ffb6d9);
+            color: #5a1745;
+        }
+
+        /* =========================
+           FLOATING BALLOONS
+        ========================== */
+
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 55px;
+            height: 70px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: floatBalloon linear infinite;
+            z-index: 0;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 90px;
+            background: rgba(80, 40, 60, 0.5);
+            left: 50%;
+            top: 68px;
+        }
+
+        .balloon:nth-child(1) {
+            left: 5%;
+            background: #ff4f81;
+            animation-duration: 12s;
+        }
+
+        .balloon:nth-child(2) {
+            left: 20%;
+            background: #ffd166;
+            animation-duration: 15s;
+            animation-delay: 3s;
+        }
+
+        .balloon:nth-child(3) {
+            left: 40%;
+            background: #c77dff;
+            animation-duration: 13s;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(4) {
+            left: 65%;
+            background: #70d6ff;
+            animation-duration: 16s;
+            animation-delay: 4s;
+        }
+
+        .balloon:nth-child(5) {
+            left: 85%;
+            background: #ff8fab;
+            animation-duration: 14s;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-55vh) rotate(5deg);
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(-5deg);
+            }
+        }
+
+
+        /* =========================
+           PAGE SYSTEM
+        ========================== */
+
+        .page {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: opacity 0.8s ease;
+            z-index: 2;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* =========================
+           CARD BOX
+        ========================== */
+
+        .card {
+            width: min(90%, 600px);
+            padding: 45px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+
+            box-shadow:
+                0 20px 50px rgba(117, 20, 76, 0.25);
+
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 45px;
+            color: #e83e8c;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #e83e8c;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           BUTTONS
+        ========================== */
+
+        button {
+            margin-top: 25px;
+
+            padding: 14px 28px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                135deg,
+                #ff69b4,
+                #ff1493
+            );
+
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+
+            transition: transform 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.03);
+
+            box-shadow:
+                0 12px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+
+        /* =========================
+           LETTER ANIMATION
+        ========================== */
+
+        .letter-line {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .letter-line.show {
+            animation: fadeInLine 1.2s forwards;
+        }
+
+        @keyframes fadeInLine {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #continueBtn {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        #continueBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+
+        /* =========================
+           CAKE
+        ========================== */
+
+        .cake-container {
+            position: relative;
+            width: 300px;
+            height: 260px;
+
+            margin: 0 auto 20px;
+        }
+
+        .cake {
+            position: absolute;
+
+            bottom: 10px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 220px;
+            height: 100px;
+
+            background: #ffb6c1;
+
+            border-radius: 15px 15px 25px 25px;
+
+            box-shadow:
+                inset 0 -15px 0 #ff8fab;
+        }
+
+        .cake::before {
+            content: "";
+
+            position: absolute;
+
+            top: -35px;
+            left: 0;
+
+            width: 220px;
+            height: 45px;
+
+            background: #fff0f5;
+
+            border-radius: 20px;
+        }
+
+        .cake::after {
+            content: "🍓  🍓  🍓";
+
+            position: absolute;
+
+            top: 20px;
+            left: 35px;
+
+            font-size: 20px;
+        }
+
+
+        /* =========================
+           CANDLES
+        ========================== */
+
+        .candles {
+            position: absolute;
+
+            top: 50px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+            gap: 25px;
+        }
+
+        .candle {
+            position: relative;
+
+            width: 15px;
+            height: 60px;
+
+            background: repeating-linear-gradient(
+                45deg,
+                #fff,
+                #fff 5px,
+                #ff69b4 5px,
+                #ff69b4 10px
+            );
+
+            border-radius: 5px;
+        }
+
+        .flame {
+            position: absolute;
+
+            width: 18px;
+            height: 25px;
+
+            left: 50%;
+            top: -27px;
+
+            transform: translateX(-50%);
+
+            background: #ffcc00;
+
+            border-radius:
+                50% 50% 50% 50% /
+                60% 60% 40% 40%;
+
+            box-shadow:
+                0 0 15px #ff9900,
+                0 0 30px #ffcc00;
+
+            opacity: 0;
+        }
+
+        .flame.lit {
+            opacity: 1;
+
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            from {
+                transform: translateX(-50%) scale(1);
+            }
+
+            to {
+                transform: translateX(-50%) scale(1.15);
+            }
+        }
+
+        .blown .flame {
+            animation: blowOut 0.5s forwards;
+        }
+
+        @keyframes blowOut {
+            to {
+                opacity: 0;
+                transform:
+                    translateX(-50%)
+                    translateY(-15px)
+                    scale(0.2);
+            }
+        }
+
+
+        /* =========================
+           MAKE A WISH
+        ========================== */
+
+        #wishTitle {
+            opacity: 0;
+
+            transform: translateY(15px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+        #wishTitle.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #blowBtn {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+        }
+
+        #blowBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+
+        /* =========================
+           CONFETTI
+        ========================== */
+
+        .confetti {
+            position: fixed;
+
+            width: 10px;
+            height: 15px;
+
+            top: 45%;
+            left: 50%;
+
+            z-index: 100;
+
+            pointer-events: none;
+
+            animation: confettiFall 2.5s forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform:
+                    translate(0, 0)
+                    rotate(0deg);
+
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translate(
+                        var(--x),
+                        var(--y)
+                    )
+                    rotate(720deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 600px) {
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 35px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- FLOATING BALLOONS -->
+
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+
+
+    <!-- =========================
+         PAGE 1
+    ========================== -->
+
+    <section class="page active" id="page1">
+
+        <div class="card">
+
+            <h1>💗 Hey You! 💗</h1>
+
+            <p>
+                I made something special for you...
+            </p>
+
+            <p>
+                So before you do anything else,
+                click the button. 🎀
+            </p>
+
+            <button onclick="openLetter()">
+                Click Me! 💌
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE 2
+    ========================== -->
+
+    <section class="page" id="page2">
+
+        <div class="card">
+
+            <h2>💌 A Little Birthday Letter</h2>
+
+            <div id="letter">
+
+                <p class="letter-line">
+                    Happy Birthday to someone who deserves
+                    all the happiness in the world! 💗
+                </p>
+
+                <p class="letter-line">
+                    I hope this new year of your life brings
+                    you countless reasons to smile, laugh,
+                    and be proud of yourself.
+                </p>
+
+                <p class="letter-line">
+                    You are genuinely such a wonderful person,
+                    and I hope you never forget how loved
+                    and appreciated you are.
+                </p>
+
+                <p class="letter-line">
+                    May your days be filled with beautiful
+                    memories, unexpected little joys,
+                    and people who make your heart happy.
+                </p>
+
+                <p class="letter-line">
+                    And no matter where life takes you,
+                    I hope you always keep being the amazing
+                    person that you are. 🫶
+                </p>
+
+                <p class="letter-line">
+                    Here's to another year of you —
+                    and hopefully an absolutely unforgettable one. ✨
+                </p>
+
+            </div>
+
+            <button id="continueBtn" onclick="goToCake()">
+                Continue 🎀
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE 3
+    ========================== -->
+
+    <section class="page" id="page3">
+
+        <div class="card">
+
+            <h2>🎂 A Little Birthday Magic 🎂</h2>
+
+            <div class="cake-container">
+
+                <div class="candles">
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+
+                </div>
+
+                <div class="cake"></div>
+
+            </div>
+
+
+            <button id="lightBtn" onclick="lightCandles()">
+                Lit-up the candles! 🔥
+            </button>
+
+
+            <h2 id="wishTitle">
+                ✨ Make a Wish! ✨
+            </h2>
+
+
+            <button id="blowBtn" onclick="blowCandles()">
+                Blow the candles! 💨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PAGE 4
+    ========================== -->
+
+    <section class="page" id="page4">
+
+        <div class="card">
+
+            <h1>That was it! 💗</h1>
+
+            <p>
+                But hopefully, the little memories,
+                laughs, and moments waiting for you
+                this year are only just beginning.
+            </p>
+
+            <p>
+                I hope you get everything you wish for,
+                meet every version of yourself you're
+                meant to become, and have a year that's
+                even better than you imagined.
+            </p>
+
+            <p>
+                Stay amazing, keep smiling,
+                and never forget how special you are. 🫶
+            </p>
+
+            <p>
+                <strong>Happy Birthday! 🎂🎉💗</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        /* =========================
+           PAGE SWITCHING
+        ========================== */
+
+        function changePage(current, next) {
+
+            document.getElementById(current)
+                .classList.remove("active");
+
+            setTimeout(() => {
+
+                document.getElementById(next)
+                    .classList.add("active");
+
+            }, 300);
+        }
+
+
+        /* =========================
+           PAGE 1 → PAGE 2
+        ========================== */
+
+        function openLetter() {
+
+            changePage("page1", "page2");
+
+            const lines =
+                document.querySelectorAll(".letter-line");
+
+            lines.forEach((line, index) => {
+
+                setTimeout(() => {
+
+                    line.classList.add("show");
+
+                }, 900 + index * 1500);
+
+            });
+
+            /*
+                Number of lines × delay
+                = roughly 9 seconds.
+
+                Then show Continue button.
+            */
+
+            setTimeout(() => {
+
+                document
+                    .getElementById("continueBtn")
+                    .classList.add("show");
+
+            }, 900 + lines.length * 1500 + 500);
+        }
+
+
+        /* =========================
+           PAGE 2 → PAGE 3
+        ========================== */
+
+        function goToCake() {
+
+            changePage("page2", "page3");
+
+        }
+
+
+        /* =========================
+           LIGHT CANDLES
+        ========================== */
+
+        function lightCandles() {
+
+            const flames =
+                document.querySelectorAll(".flame");
+
+            flames.forEach((flame, index) => {
+
+                setTimeout(() => {
+
+                    flame.classList.add("lit");
+
+                }, index * 250);
+
+            });
+
+            document
+                .getElementById("lightBtn")
+                .style.display = "none";
+
+
+            setTimeout(() => {
+
+                document
+                    .getElementById("wishTitle")
+                    .classList.add("show");
+
+            }, flames.length * 250 + 700);
+
+
+            setTimeout(() => {
+
+                document
+                    .getElementById("blowBtn")
+                    .classList.add("show");
+
+            }, flames.length * 250 + 1500);
+
+        }
+
+
+        /* =========================
+           BLOW CANDLES
+        ========================== */
+
+        function blowCandles() {
+
+            const candles =
+                document.querySelectorAll(".candle");
+
+            candles.forEach((candle, index) => {
+
+                setTimeout(() => {
+
+                    candle.classList.add("blown");
+
+                }, index * 100);
+
+            });
+
+
+            createConfetti();
+
+
+            /*
+                Wait for the candle animation
+                before going to the final page.
+            */
+
+            setTimeout(() => {
+
+                changePage("page3", "page4");
+
+            }, 2500);
+
+        }
+
+
+        /* =========================
+           CONFETTI
+        ========================== */
+
+        function createConfetti() {
+
+            const colors = [
+                "#ff1493",
+                "#ff69b4",
+                "#ffd166",
+                "#70d6ff",
+                "#c77dff",
+                "#ffffff",
+                "#ff8fab"
+            ];
+
+
+            for (let i = 0; i < 100; i++) {
+
+                const piece =
+                    document.createElement("div");
+
+                piece.classList.add("confetti");
+
+
+                piece.style.background =
+                    colors[
+                        Math.floor(
+                            Math.random() * colors.length
+                        )
+                    ];
+
+
+                /*
+                    Random direction
+                    for each confetti piece.
+                */
+
+                const x =
+                    (Math.random() - 0.5) * 1000;
+
+                const y =
+                    Math.random() * 700 + 200;
+
+
+                piece.style.setProperty(
+                    "--x",
+                    `${x}px`
+                );
+
+                piece.style.setProperty(
+                    "--y",
+                    `${y}px`
+                );
+
+
+                piece.style.transform =
+                    `rotate(${Math.random() * 360}deg)`;
+
+
+                document.body.appendChild(piece);
+
+
+                /*
+                    Remove the confetti
+                    after the animation.
+                */
+
+                setTimeout(() => {
+
+                    piece.remove();
+
+                }, 3000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
